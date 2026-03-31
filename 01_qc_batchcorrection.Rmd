@@ -1,0 +1,47 @@
+---
+title: "GSE279086"
+author: "Devanshi Sandhu"
+date: "2026-03-25"
+output: html_document
+---
+
+```{r Define the directories}
+inputDir <- "input/"
+outputDir <- "output/"
+plotDir <- "plots/"
+
+```
+
+```{r Read all the individual seurat objects}
+rds_files <- list.files(inputDir, pattern = "_seurat\\.rds$", full.names = TRUE)
+seurat_list <- lapply(rds_files, readRDS)
+names(seurat_list) <- gsub("_seurat\\.rds$", "", basename(rds_files))
+print(names(seurat_list))
+```
+
+
+```{r Load Libraries}
+library(Seurat)
+library(SeuratDisk)
+library(dplyr)
+library(R.utils)  
+library(ggplot2)
+library(ggExtra)
+library(RColorBrewer)
+library(openxlsx)
+library(dplyr)
+library(scales)
+library(HGNChelper)
+library(dittoSeq)
+library(harmony)
+library(batchelor)
+library(zellkonverter)
+library(SingleCellExperiment)
+```
+
+
+```{r Load Libraries}
+BiocManager::install("zellkonverter")
+}
+```
+
